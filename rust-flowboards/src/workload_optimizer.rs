@@ -147,9 +147,9 @@ fn date_from_days(days: f64) -> String {
     let doe = z - era * 146_097.0;
     let yoe = ((doe - doe / 1460.0 + doe / 36_524.0 - doe / 146_096.0) / 365.0).floor();
     let mut year = yoe + era * 400.0;
-    let doy = doe - (365.0 * yoe + yoe / 4.0 - yoe / 100.0);
+    let doy = doe - (365.0 * yoe + (yoe / 4.0).floor() - (yoe / 100.0).floor());
     let mp = ((5.0 * doy + 2.0) / 153.0).floor();
-    let day = doy - (153.0 * mp + 2.0) / 5.0 + 1.0;
+    let day = doy - ((153.0 * mp + 2.0) / 5.0).floor() + 1.0;
     let month = mp + if mp < 10.0 { 3.0 } else { -9.0 };
     if month <= 2.0 { year += 1.0; }
     format!("{:04}-{:02}-{:02}", year as i32, month as i32, day as i32)
