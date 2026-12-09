@@ -116,7 +116,7 @@ fn extract_estimate(text: &str) -> Option<(f64, String)> {
             Some(value) => value,
             None => continue,
         };
-        let hours = if clean.ends_with('d') || clean.starts_with(numeric.as_str()) && clean.contains("day") { numeric * 8.0 } else { numeric };
+        let hours = if clean.ends_with('d') || clean.contains("day") { numeric * 8.0 } else { numeric };
         if clean.ends_with('h') || clean.contains("hour") || clean.ends_with('d') || clean.contains("day") {
             return Some((hours, text.split_whitespace().nth(index).unwrap().to_string()));
         }
@@ -133,7 +133,7 @@ fn extract_due(text: &str, base_date: &str) -> Option<(String, String)> {
         let weekday = rest.split_whitespace().next()?.to_lowercase();
         let target = match weekday.as_str() { "monday" | "mon" => 1, "tuesday" | "tue" | "tues" => 2, "wednesday" | "wed" => 3, "thursday" | "thu" | "thur" | "thurs" => 4, "friday" | "fri" => 5, "saturday" | "sat" => 6, "sunday" | "sun" => 0, _ => return None };
         let base = days_from_date(base_date);
-        let current_weekday = ((base + 4).rem_euclid(7)) as i32;
+        let current_weekday = ((base + 4.0).rem_euclid(7.0)) as i32;
         let delta = ((target - current_weekday + 7) % 7).max(1);
         return Some((date_from_days(base + delta as f64), format!("next {}", rest.split_whitespace().next().unwrap())));
     }

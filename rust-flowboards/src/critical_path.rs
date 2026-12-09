@@ -67,7 +67,8 @@ pub fn compute_critical_path(tasks: Vec<Task>) -> CriticalPathResult {
     let mut queue: Vec<String> = indegree.iter().filter(|(_, degree)| **degree == 0).map(|(id, _)| id.clone()).collect();
     queue.sort();
     let mut order = Vec::new();
-    while let Some(id) = queue.remove(0) {
+    while !queue.is_empty() {
+        let id = queue.remove(0);
         order.push(id.clone());
         for successor in successors.get(&id).unwrap_or(&vec![]) {
             let degree = indegree.get_mut(successor).unwrap();
