@@ -1,0 +1,56 @@
+{
+  "criticalPath": {
+    "input": [
+      { "id": "A", "duration": 2 },
+      { "id": "B", "duration": 3, "dependencies": [{ "id": "A", "type": "FS", "lag": 0 }] },
+      { "id": "C", "duration": 1, "dependencies": ["A"] },
+      { "id": "D", "duration": 4, "dependencies": ["B", "C"] },
+      { "id": "E", "duration": 2, "dependencies": ["D"] },
+      { "id": "F", "duration": 1, "dependencies": ["A"] }
+    ],
+    "expected": {
+      "duration": 11,
+      "criticalPath": ["A", "B", "D", "E"],
+      "tasks": {
+        "A": { "ES": 0, "EF": 2, "LS": 0, "LF": 2, "float": 0 },
+        "B": { "ES": 2, "EF": 5, "LS": 2, "LF": 5, "float": 0 },
+        "C": { "ES": 2, "EF": 3, "LS": 4, "LF": 5, "float": 2 },
+        "D": { "ES": 5, "EF": 9, "LS": 5, "LF": 9, "float": 0 },
+        "E": { "ES": 9, "EF": 11, "LS": 9, "LF": 11, "float": 0 },
+        "F": { "ES": 2, "EF": 3, "LS": 10, "LF": 11, "float": 8 }
+      }
+    }
+  },
+  "naturalLanguage": {
+    "input": "Review spec with Ana next Tuesday 2h #high",
+    "baseDate": "2026-01-07",
+    "expected": { "title": "Review spec", "assignee": "Ana", "dueDate": "2026-01-13", "estimateHours": 2, "label": "high" }
+  },
+  "workload": {
+    "today": "2026-01-07",
+    "input": {
+      "members": [
+        { "id": "m1", "name": "Maya", "capacityPerDay": 4, "skills": ["design", "research"] },
+        { "id": "m2", "name": "Ana", "capacityPerDay": 4, "skills": ["design", "engineering"] },
+        { "id": "m3", "name": "Noah", "capacityPerDay": 4, "skills": ["research"] }
+      ],
+      "tasks": [
+        { "id": "t1", "title": "Critical design", "assignee": "m1", "estimateHours": 12, "startDate": "2026-01-08", "dueDate": "2026-01-09", "float": 0, "isCritical": true, "requiredSkills": ["design"] },
+        { "id": "t2", "title": "Research", "assignee": "m1", "estimateHours": 8, "startDate": "2026-01-08", "dueDate": "2026-01-09", "float": 4, "requiredSkills": ["research"] },
+        { "id": "t3", "title": "Polish", "assignee": "m1", "estimateHours": 5, "startDate": "2026-01-10", "dueDate": "2026-01-11", "float": 6, "requiredSkills": ["design"] }
+      ]
+    },
+    "expected": { "movesAtLeast": 1, "varianceReduced": true, "criticalStartsNotBefore": "2026-01-08" }
+  },
+  "automation": {
+    "rule": {
+      "id": "rule_1", "name": "Urgent to doing", "enabled": true,
+      "trigger": { "type": "label.added", "label": "urgent" },
+      "conditions": [{ "type": "list", "listId": "todo" }],
+      "actions": [{ "type": "move", "listId": "doing" }, { "type": "addLabel", "label": "triaged" }]
+    },
+    "card": { "id": "c1", "title": "Fix login", "listId": "todo", "labels": ["urgent"], "members": [], "comments": [] },
+    "event": "label.added",
+    "expected": { "listId": "doing", "labels": ["urgent", "triaged"], "logs": 1 }
+  }
+}

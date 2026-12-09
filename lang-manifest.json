@@ -1,0 +1,14 @@
+{
+  "project": "FLOW-BOARDS",
+  "edition": "Zero-TypeScript",
+  "day": 52,
+  "languages": [
+    { "name": "Vue", "version": "3.5", "targetPercent": 55, "paths": ["src/**/*.vue"] },
+    { "name": "JavaScript", "version": "ES2024", "targetPercent": 14, "paths": ["src/**/*.js"] },
+    { "name": "Rust", "version": "stable", "targetPercent": 12, "paths": ["rust-flowboards/**/*.rs"] },
+    { "name": "Java", "version": "17", "targetPercent": 8, "paths": ["android/**/*.java"] },
+    { "name": "Go", "version": "1.22", "targetPercent": 6, "paths": ["api/**/*.go", "go_flow/**/*.go"] },
+    { "name": "GLSL/CSS", "targetPercent": 5, "paths": ["src/**/*.glsl", "src/**/*.css"] },
+    { "name": "TypeScript", "version": "0.0%", "targetPercent": 0, "paths": [] }
+  ]
+}
