@@ -1,0 +1,14 @@
+{
+  "appId": "com.flowboards.app",
+  "appName": "FLOW-BOARDS",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}

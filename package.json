@@ -1,0 +1,42 @@
+{
+  "name": "flow-boards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first, all-in-one project management workspace",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "postbuild": "node scripts/version-service-worker.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:engines": "vitest run tests/engines",
+    "guard:no-ts": "node scripts/guard-no-typescript.mjs",
+    "test:all": "npm run guard:no-ts && npm test && npm run build",
+    "cap:sync": "cap sync android",
+    "postinstall": "node scripts/patch-capacitor-tar.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "pinia": "^2.2.6",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.13",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "glob": "15.0.3",
+    "minimatch": "11.0.12",
+    "rimraf": "6.1.4",
+    "tar": "8.1.5"
+  }
+}
