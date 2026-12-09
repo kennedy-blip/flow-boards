@@ -97,15 +97,27 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          set -o pipefail
           chmod +x android/gradlew
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            ./android/gradlew -p android assembleRelease \
-              -PkeystoreFile=/tmp/flow-release.keystore \
-              -PkeystorePassword="$ANDROID_KEYSTORE_PASSWORD" \
-              -PkeyAlias="$ANDROID_KEY_ALIAS" \
-              -PkeyPassword="$ANDROID_KEY_PASSWORD"
-          else
-            ./android/gradlew -p android assembleRelease
+          {
+            if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+              ./android/gradlew -p android assembleRelease \
+                -PkeystoreFile=/tmp/flow-release.keystore \
+                -PkeystorePassword="$ANDROID_KEYSTORE_PASSWORD" \
+                -PkeyAlias="$ANDROID_KEY_ALIAS" \
+                -PkeyPassword="$ANDROID_KEY_PASSWORD"
+            else
+              ./android/gradlew -p android assembleRelease
+            fi
+          } 2>&1 | tee android-build.log
+      - name: Report Android failure on pull request
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -f android-build.log ]; then
+            gh pr comment "$PR_NUMBER" --body-file android-build.log
           fi
       - name: Publish checksum and APK artifact
         run: |
