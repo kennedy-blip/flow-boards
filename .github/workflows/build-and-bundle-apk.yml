@@ -46,7 +46,16 @@ jobs:
           go test ./...
           go build ./...
       - name: Rust mirror tests
-        run: cargo test --manifest-path rust-flowboards/Cargo.toml
+        run: |
+          set -o pipefail
+          cargo test --manifest-path rust-flowboards/Cargo.toml -- --nocapture 2>&1 | tee rust-test.log
+      - name: Upload Rust test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-test-log
+          path: rust-test.log
+          retention-days: 7
 
   build-android:
     needs: [verify-web, verify-polyglot]
