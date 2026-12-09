@@ -52,7 +52,7 @@ VITE_COLLAB_URL=wss://your-go-host.example/api/collab \
 npm run build
 ```
 
-Without those variables the app never attempts a remote connection. The Go API still compiles and runs independently with `go run ./api`.
+Without those variables the app never attempts a remote connection. The Go API still compiles and runs independently with `go run ./server`.
 
 For optional Rust WASM parity, place a `wasm-pack build` output at `public/rust-flowboards/pkg/`. The Runtime Inspector detects it at build time; otherwise it reports Rust as contract-only rather than issuing a failing import.
 
