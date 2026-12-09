@@ -6,6 +6,8 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
 
+import org.json.JSONException;
+
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -48,7 +50,12 @@ public class FlowHapticsPlugin extends Plugin {
         JSArray input = call.getArray("pattern");
         if (input == null || input.length() == 0) { call.reject("pattern is required"); return; }
         long[] pattern = new long[input.length()];
-        for (int index = 0; index < input.length(); index++) pattern[index] = input.getLong(index);
+        try {
+            for (int index = 0; index < input.length(); index++) pattern[index] = input.getLong(index);
+        } catch (JSONException error) {
+            call.reject("Invalid vibration pattern");
+            return;
+        }
         Vibrator vibrator = vibrator();
         if (vibrator == null || !vibrator.hasVibrator()) { call.reject("No vibrator available"); return; }
         if (Build.VERSION.SDK_INT >= 26) vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1));
