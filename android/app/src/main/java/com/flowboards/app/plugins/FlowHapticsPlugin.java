@@ -17,7 +17,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 public class FlowHapticsPlugin extends Plugin {
     private Vibrator vibrator() {
         if (Build.VERSION.SDK_INT >= 31) {
-            VibratorManager manager = (VibratorManager) getContext().getSystemService(Context.VIBRATOR_MANAGER);
+            VibratorManager manager = (VibratorManager) getContext().getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
             return manager == null ? null : manager.getDefaultVibrator();
         }
         return (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);

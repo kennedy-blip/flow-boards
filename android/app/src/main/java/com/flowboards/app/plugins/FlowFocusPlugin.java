@@ -97,7 +97,7 @@ public class FlowFocusPlugin extends Plugin implements SensorEventListener {
 
     @PluginMethod
     public void setIntensity(PluginCall call) {
-        stillnessIntensity = (float) call.getDouble("intensity", 0.35);
+            stillnessIntensity = call.getDouble("intensity", 0.35).floatValue();
         JSObject data = new JSObject();
         data.put("intensity", stillnessIntensity);
         data.put("source", "native-simulator");
