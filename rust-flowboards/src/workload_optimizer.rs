@@ -112,7 +112,10 @@ pub fn parse_task_nl(input: &str, base_date: &str) -> ParsedTask {
 fn extract_estimate(text: &str) -> Option<(f64, String)> {
     for (index, token) in text.split_whitespace().enumerate() {
         let clean = token.trim_matches(|character: char| !character.is_alphanumeric() && character != '.').to_lowercase();
-        let numeric = clean.chars().take_while(|character| character.is_ascii_digit() || *character == '.').collect::<String>().parse::<f64>().ok()?;
+        let numeric = match clean.chars().take_while(|character| character.is_ascii_digit() || *character == '.').collect::<String>().parse::<f64>().ok() {
+            Some(value) => value,
+            None => continue,
+        };
         let hours = if clean.ends_with('d') || clean.starts_with(numeric.as_str()) && clean.contains("day") { numeric * 8.0 } else { numeric };
         if clean.ends_with('h') || clean.contains("hour") || clean.ends_with('d') || clean.contains("day") {
             return Some((hours, text.split_whitespace().nth(index).unwrap().to_string()));
